@@ -1,1 +1,3 @@
-# advent-of-code-2026
+# Jeff's Advent of Code 2026
+
+Rust edition!
