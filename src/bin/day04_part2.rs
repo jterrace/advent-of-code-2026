@@ -1,25 +1,21 @@
 use aoc_2026::read_lines;
-use std::collections::HashSet;
-use std::env;
 use itertools::Itertools;
+use std::env;
 
 fn try_instruction_length(target: &str, instruction_length: usize) -> bool {
-    let mut instr_candidates: Vec<HashSet<char>> = Vec::new();
-    const COLORS: &str = "roygbv";
-    for _ in 0..instruction_length {
-        instr_candidates.push(COLORS.chars().collect());
-    }
-    
+    let mut instr_candidates = vec!['?'; instruction_length];
+
     for chunk in &target.chars().chunks(instruction_length) {
-      for (program_idx, target_char) in chunk.enumerate() {
-        if target_char == '?' {
-          continue;
+        for (program_idx, target_char) in chunk.enumerate() {
+            if target_char == '?' {
+                continue;
+            }
+            if instr_candidates[program_idx] == '?' {
+                instr_candidates[program_idx] = target_char;
+            } else if instr_candidates[program_idx] != target_char {
+                return false;
+            }
         }
-        instr_candidates[program_idx].retain(|&c| c == target_char);
-        if instr_candidates[program_idx].is_empty() {
-          return false;
-        }
-      }
     }
 
     true
