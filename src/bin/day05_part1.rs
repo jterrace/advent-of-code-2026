@@ -1,6 +1,6 @@
-use aoc_2026::read_lines;
 use aoc_2026::microwave;
 use aoc_2026::microwave::MicrowaveButton;
+use aoc_2026::read_lines;
 use itertools::Itertools;
 use std::collections::HashSet;
 use std::env;
