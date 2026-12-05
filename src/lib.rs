@@ -2,6 +2,8 @@ use array2d::Array2D;
 use std::error;
 use std::fs;
 
+pub mod microwave;
+
 pub fn read_chars(path: &str) -> Result<Vec<char>, Box<dyn error::Error>> {
     let contents = fs::read_to_string(path)?;
     let chars = contents
